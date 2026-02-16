@@ -1,0 +1,402 @@
+
+<script>
+(function(){
+    document.addEventListener('DOMContentLoaded', () => {
+        // Add futuristic fonts
+        const f = document.createElement('link');
+        f.rel = 'stylesheet';
+        f.href = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap';
+        document.head.appendChild(f);
+
+        // Inject futuristic styles
+        const s = document.createElement('style');
+        s.id = 'futuristic-styles';
+    document.head.appendChild(s);
+        s.textContent = `
+    :root{
+        --bg-1:#041023;
+        --bg-2:#071633;
+        --accent:#ffffff;
+        --glass:rgba(255,255,255,0.06);
+        --neon:drop-shadow(0 0 8px rgba(255,255,255,0.28)) drop-shadow(0 0 24px rgba(255,255,255,0.08));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.03), transparent), linear-gradient(180deg,var(--bg-1),var(--bg-2));color:#ffffff; font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;}
+
+    /* Glass navbar + neon logo */
+    .navbar{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(8px) saturate(1.1);border-bottom:1px solid rgba(255,255,255,0.06);padding:14px 0;position:sticky;top:0;z-index:4}
+    .logo{font-family:Orbitron, monospace;font-weight:700;color:var(--accent);letter-spacing:1px;font-size:1.05rem;text-shadow:0 0 8px rgba(255,255,255,0.18);display:flex;align-items:center;gap:10px}
+
+    /* Hero styling */
+    .hero{position:relative;overflow:hidden;padding:72px 0 100px;display:flex;align-items:center;justify-content:center}
+    .hero::after{content:'';position:absolute;inset:0;background:conic-gradient(from 120deg at 20% 30%, rgba(255,255,255,0.02), transparent 20%), radial-gradient(500px 300px at 80% 20%, rgba(255,255,255,0.04), transparent);mix-blend-mode:screen;pointer-events:none;opacity:0.9;}
+
+    /* Headings & CTA */
+    .hero-content h1{font-family:Orbitron, monospace;font-size:3.2rem;margin:0 0 12px;text-shadow:0 0 18px rgba(255,255,255,0.14);letter-spacing:1px}
+    .hero-content p{opacity:0.95;color:rgba(255,255,255,0.9);margin:0 0 20px}
+    .cta-button{background:linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));border:1px solid rgba(255,255,255,0.2);color:var(--accent);padding:12px 22px;border-radius:12px;cursor:pointer;box-shadow:0 6px 30px rgba(2,8,23,0.6);transition:transform .22s ease,box-shadow .22s ease;backdrop-filter: blur(6px)}
+    .cta-button:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(255,255,255,0.12)}
+
+    /* Cards and glass elements */
+    .section{padding:40px 0}
+    .card, .solution-card, .resource-link{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));border:1px solid rgba(255,255,255,0.03);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(2,8,23,0.6);transition:transform .18s ease}
+    .card:hover, .solution-card:hover, .resource-link:hover{transform:translateY(-6px)}
+
+    /* Effect items */
+    .effect-item h3{font-family:Orbitron, monospace;color:var(--accent);margin:0 0 6px; text-shadow: 0 0 8px rgba(255,255,255,0.12)}
+    .effect-item p{opacity:0.92}
+
+    /* Resources links */
+    .resource-link{display:block;text-decoration:none;color:inherit}
+
+    /* Footer */
+    .footer{padding:20px 0;text-align:center;opacity:0.9;border-top:1px solid rgba(255,255,255,0.03);font-size:0.9rem}
+
+    /* Canvas background layer */
+    .bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0.92}
+
+    /* Make main content appear above the canvas */
+    .container, .hero, nav, .footer{position:relative;z-index:2}
+
+    /* Responsive tweaks */
+    @media (max-width:720px){
+        .hero-content h1{font-size:2rem}
+        .cta-button{padding:10px 16px}
+    }
+    `;
+        s.textContent = `
+:root{
+    --bg-1:#041026;
+    --bg-2:#071633;
+    --accent:#66f5ff;
+    --glass:rgba(255,255,255,0.06);
+    --neon:drop-shadow(0 0 8px rgba(102,245,255,0.28)) drop-shadow(0 0 24px rgba(102,245,255,0.08));
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(102,245,255,0.03), transparent), linear-gradient(180deg,var(--bg-1),var(--bg-2));color:#dff9ff; font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;}
+
+/* Glass navbar + neon logo */
+.navbar{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(8px) saturate(1.1);border-bottom:1px solid rgba(102,245,255,0.06);padding:14px 0;position:sticky;top:0;z-index:4}
+.logo{font-family:Orbitron, monospace;font-weight:700;color:var(--accent);letter-spacing:1px;font-size:1.05rem;text-shadow:0 0 8px rgba(102,245,255,0.18);display:flex;align-items:center;gap:10px}
+
+/* Hero styling */
+.hero{position:relative;overflow:hidden;padding:72px 0 100px;display:flex;align-items:center;justify-content:center}
+.hero::after{content:'';position:absolute;inset:0;background:conic-gradient(from 120deg at 20% 30%, rgba(102,245,255,0.02), transparent 20%), radial-gradient(500px 300px at 80% 20%, rgba(102,245,255,0.04), transparent);mix-blend-mode:screen;pointer-events:none;opacity:0.9;}
+
+/* Headings & CTA */
+.hero-content h1{font-family:Orbitron, monospace;font-size:3.2rem;margin:0 0 12px;text-shadow:0 0 18px rgba(102,245,255,0.14);letter-spacing:1px}
+.hero-content p{opacity:0.95;color:rgba(223,249,255,0.9);margin:0 0 20px}
+.cta-button{background:linear-gradient(90deg, rgba(102,245,255,0.14), rgba(102,245,255,0.08));border:1px solid rgba(102,245,255,0.2);color:var(--accent);padding:12px 22px;border-radius:12px;cursor:pointer;box-shadow:0 6px 30px rgba(2,8,23,0.6);transition:transform .22s ease,box-shadow .22s ease;backdrop-filter: blur(6px)}
+.cta-button:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(102,245,255,0.12)}
+
+/* Cards and glass elements */
+.section{padding:40px 0}
+.card, .solution-card, .resource-link{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));border:1px solid rgba(102,245,255,0.03);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(2,8,23,0.6);transition:transform .18s ease}
+.card:hover, .solution-card:hover, .resource-link:hover{transform:translateY(-6px)}
+
+/* Effect items */
+.effect-item h3{font-family:Orbitron, monospace;color:var(--accent);margin:0 0 6px; text-shadow: 0 0 8px rgba(102,245,255,0.12)}
+.effect-item p{opacity:0.92}
+
+/* Resources links */
+.resource-link{display:block;text-decoration:none;color:inherit}
+
+/* Footer */
+.footer{padding:20px 0;text-align:center;opacity:0.9;border-top:1px solid rgba(102,245,255,0.03);font-size:0.9rem}
+
+/* Canvas background layer */
+.bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0.92}
+
+/* Make main content appear above the canvas */
+.container, .hero, nav, .footer{position:relative;z-index:2}
+
+/* Responsive tweaks */
+@media (max-width:720px){
+    .hero-content h1{font-size:2rem}
+    .cta-button{padding:10px 16px}
+}
+`;
+        document.head.appendChild(s);
+
+        // Create animated particle canvas
+        const canvas = document.createElement('canvas');
+        canvas.className = 'bg-canvas';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+        const particles = [];
+        const COUNT = Math.max(60, Math.floor((W*H)/90000));
+        for(let i=0;i<COUNT;i++){
+            particles.push({
+                x: Math.random()*W,
+                y: Math.random()*H,
+                vx: (Math.random()-0.5)*0.6,
+                vy: (Math.random()-0.5)*0.6,
+                r: Math.random()*1.6+0.4
+            });
+        }
+        function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+        addEventListener('resize', resize);
+
+        function frame(){
+            ctx.clearRect(0,0,W,H);
+            // gentle gradient wash
+            const g = ctx.createLinearGradient(0,0,W,H);
+            g.addColorStop(0, 'rgba(6,18,35,0.12)');
+            g.addColorStop(1, 'rgba(3,6,15,0.12)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0,0,W,H);
+
+            // draw particles & lines
+            for(let i=0;i<particles.length;i++){
+                const p = particles[i];
+                p.x += p.vx; p.y += p.vy;
+                if(p.x < 0 || p.x > W) p.vx *= -1;
+                if(p.y < 0 || p.y > H) p.vy *= -1;
+                ctx.beginPath();
+                ctx.fillStyle = 'rgba(102,245,255,0.95)';
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                ctx.fill();
+
+                for(let j=i+1;j<particles.length;j++){
+                    const q = particles[j];
+                    const dx = p.x - q.x, dy = p.y - q.y;
+                    const d2 = dx*dx + dy*dy;
+                    if(d2 < 10000){
+                        const alpha = 0.14 - d2 * 0.000012;
+                        if(alpha <= 0) continue;
+                        ctx.strokeStyle = `rgba(102,245,255,${alpha})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+
+        // Add neon cursor effect
+        const cursor = document.createElement('div');
+        cursor.style.cssText = 'position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);z-index:9999;mix-blend-mode:screen;transition:width .12s,height .12s,background .12s,opacity .12s;';
+        document.body.appendChild(cursor);
+        window.addEventListener('mousemove', (e)=> {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.style.background = 'radial-gradient(circle, rgba(102,245,255,0.9), rgba(102,245,255,0.15), transparent 40%)';
+        });
+        window.addEventListener('mousedown', ()=>{ cursor.style.width='34px'; cursor.style.height='34px'; });
+        window.addEventListener('mouseup', ()=>{ cursor.style.width='14px'; cursor.style.height='14px'; });
+
+        // Optional: small toggle button to disable effect for accessibility/perf
+        const toggle = document.createElement('button');
+        toggle.textContent = '⚡';
+        Object.assign(toggle.style, {
+            position:'fixed', right:'14px', bottom:'14px', zIndex:9999, width:'44px', height:'44px',
+            borderRadius:'10px', border:'none', cursor:'pointer', background:'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))',
+            color:'var(--accent)', boxShadow:'0 8px 30px rgba(2,8,23,0.6)', backdropFilter:'blur(8px)'
+        });
+        toggle.title = 'Toggle futuristic effects';
+        let enabled = true;
+        toggle.addEventListener('click', ()=>{
+            enabled = !enabled;
+            canvas.style.display = enabled ? 'block' : 'none';
+            cursor.style.display = enabled ? 'block' : 'none';
+            s.sheet.disabled = !enabled;
+            toggle.style.opacity = enabled ? '1' : '0.45';
+        });
+        document.body.appendChild(toggle);
+
+        // Ensure main interactive elements remain above visuals
+        document.querySelectorAll('a, button, input, textarea, select').forEach(el=>{
+            el.style.position = el.style.position || 'relative';
+            el.style.zIndex = 5;
+        });
+    });
+})();
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Change - Understanding Our Global Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div><img src="download.jpg" alt="Logo"></div>
+           <div><button><a href="enviromental.html">enviromental pollution</a></button></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Climate Change</h1>
+            <p>Understanding the Crisis and Taking Action</p>
+
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- What is Climate Change -->
+        <section id="about" class="section">
+            <h2>What is Climate Change you ask ?</h2>
+            <h4>Climate change refers to long-term shifts in global temperatures and weather patterns, primarily caused by human activities. Since the Industrial Revolution, human activities have been the main driver of climate change, principally due to burning fossil fuels like coal, oil, and gas.</h4>
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>1.1°C</h3>
+                    <p>Global temperature increase since pre-industrial times</p>
+                </div>
+                <div class="stat-box">
+                    <h3>417 ppm</h3>
+                    <p>Current atmospheric CO₂ levels</p>
+                </div>
+                <div class="stat-box">
+                    <h3>37 Gigatons</h3>
+                    <p>Annual CO₂ emissions globally</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Causes -->
+        <section id="causes" class="section">
+            <h2>Main Causes</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🏭 Fossil Fuels</h3>
+                    <p>Burning coal, oil, and natural gas for energy releases CO₂ and other greenhouse gases into the atmosphere.</p>
+                     <img src="fossil.jpg">
+            </div>
+                <div class="card">
+                    <h3>🌳 Deforestation</h3>
+                    <p>Trees absorb CO₂. When we cut them down, we lose their ability to store carbon and reduce atmospheric emissions.</p>
+                     <img src="defforestation.jpeg">
+             </div>
+                <div class="card">
+                    <h3>🐄 Agriculture</h3>
+                    <p>Livestock farming produces methane, a potent greenhouse gas. Industrial agriculture also contributes to deforestation.</p>
+                     <img src="agriculture.jpg">
+                </div>
+                <div class="card">
+                    <h3>🏢 Industrial Processes</h3>
+                    <p>Manufacturing and industrial activities release greenhouse gases and contribute to pollution and carbon emissions.</p>
+                     <img src="images.jpg">
+                </div>
+            </div>
+        </section>
+         <style>
+           
+         </style>
+        <!-- Effects -->
+        <section id="effects" class="section">
+            <h2>Effects on Our Planet</h2>
+            <div class="effects-list">
+                <div class="effect-item">
+                    <h3>🌡️ Rising Temperatures</h3>
+                    <p>Global average temperatures are increasing, leading to more frequent and intense heatwaves, droughts, and wildfires.</p>
+                </div>
+                <div class="effect-item">
+                    <h3>🌊 Rising Sea Levels</h3>
+                    <p>Melting glaciers and polar ice sheets cause sea levels to rise, threatening coastal communities and small island nations.</p>
+                </div>
+                <div class="effect-item">
+                    <h3>⛈️ Extreme Weather</h3>
+                    <p>We're seeing more severe hurricanes, floods, and unpredictable weather patterns that endanger lives and infrastructure.</p>
+                </div>
+                <div class="effect-item">
+                    <h3>🌿 Ecosystem Disruption</h3>
+                    <p>Wildlife habitats are changing rapidly, leading to species extinction and ecosystem collapse.</p>
+                </div>
+                <div class="effect-item">
+                    <h3>😔 Human Impact</h3>
+                    <p>Climate change threatens food security, water availability, and causes displacement of millions of people.</p>
+                </div>
+                <div class="effect-item">
+                    <h3>🏥 Health Risks</h3>
+                    <p>Heat stress, disease spread, and air pollution increase health challenges globally.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions -->
+        <section id="solutions" class="section">
+            <h2>Solutions & Actions</h2>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <h3>🔆 Renewable Energy</h3>
+                    <p>Transition to solar, wind, and other clean energy sources to reduce carbon emissions from power generation.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>🚗 Sustainable Transport</h3>
+                    <p>Adopt electric vehicles, improve public transportation, and encourage cycling and walking.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>🌍 Protect Forests</h3>
+                    <p>Preserve existing forests and restore degraded areas to maintain carbon sinks and biodiversity.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>♻️ Circular Economy</h3>
+                    <p>Reduce waste, recycle, and design products for longevity to minimize environmental impact.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>🏡 Energy Efficiency</h3>
+                    <p>Improve building insulation, use LED lighting, and adopt energy-efficient appliances.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>🌱 Sustainable Agriculture</h3>
+                    <p>Promote regenerative farming practices and shift towards plant-based food systems.</p>
+                </div>
+            </div>
+        </section>
+        <!-- What You Can Do -->
+        <section id="action" class="section action-section">
+            <h2>What You Can Do</h2>
+            <ul class="action-list">
+                <li>✅ Reduce energy consumption at home</li>
+                <li>✅ Use public transportation or carpool</li>
+                <li>✅ Support renewable energy initiatives</li>
+                <li>✅ Reduce meat consumption</li>
+                <li>✅ Reduce, reuse, and recycle</li>
+                <li>✅ Plant trees and support reforestation</li>
+                <li>✅ Vote for climate-conscious policies</li>
+                <li>✅ Educate others about climate change</li>
+            </ul>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources" class="section resources-section">
+            <h2>Learn More</h2>
+            <div class="resources-grid">
+                <a href="https://www.ipcc.ch/" target="_blank" class="resource-link">
+                    <h3>IPCC Reports</h3>
+                    <p>Intergovernmental Panel on Climate Change - Scientific assessments</p>
+                </a>
+                <a href="https://science.nasa.gov/climate-change/" target="_blank" class="resource-link">
+                    <h3>NASA Climate</h3>
+                    <p>NASA's climate science and research data</p>
+                </a>
+                <a href="https://www.wwf.org/" target="_blank" class="resource-link">
+                    <h3>WWF</h3>
+                    <p>World Wildlife Fund conservation efforts</p>
+                </a>
+                <a href="https://www.greenpeace.org/" target="_blank" class="resource-link">
+                    <h3>Greenpeace</h3>
+                    <p>Environmental activism and campaigns</p>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Climate Change Awareness. Committed to a sustainable future.</p>
+    </footer>
+
